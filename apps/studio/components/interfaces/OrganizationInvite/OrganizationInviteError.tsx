@@ -49,21 +49,17 @@ export const OrganizationInviteError = ({
   if (!data?.email_match) {
     return (
       <div className="flex flex-col gap-3">
-        <Admonition
-          type="warning"
-          title="Wrong account"
-          description={
-            displayedProfileEmail ? (
-              <>
-                You are signed in as{' '}
-                <span className="font-medium text-foreground">{displayedProfileEmail}</span>. Sign
-                in with the email address that received this invite.
-              </>
-            ) : (
-              'Sign in with the email address that received this invite.'
-            )
-          }
-        />
+        <p className="text-sm leading-6 text-foreground-light">
+          {displayedProfileEmail ? (
+            <>
+              You are signed in as{' '}
+              <span className="font-medium text-foreground">{displayedProfileEmail}</span>. Sign in
+              with the email address that received this invite.
+            </>
+          ) : (
+            'Sign in with the email address that received this invite.'
+          )}
+        </p>
         <Button type="default" block onClick={handleSignOut}>
           Sign out
         </Button>

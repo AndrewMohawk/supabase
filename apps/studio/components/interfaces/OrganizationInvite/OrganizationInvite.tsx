@@ -228,11 +228,14 @@ export const OrganizationInvite = () => {
     effectiveError?.code === 401 &&
     effectiveError.message.includes('Failed to retrieve organization')
 
+  const isWrongAccount =
+    effectiveIsSuccessInvitation && !!effectiveData && !effectiveData.email_match
   const showOrganizationHeader =
     effectiveIsSuccessInvitation &&
     !!effectiveData &&
     !effectiveData.token_does_not_exist &&
-    !effectiveData.expired_token
+    !effectiveData.expired_token &&
+    !isWrongAccount
   const organizationName = effectiveData?.organization_name ?? 'an organization'
   const isSignedOut = !effectiveIsLoggedIn || (!effectiveProfile && !effectiveIsLoadingProfile)
   const isInvitationLoading =
@@ -244,15 +247,17 @@ export const OrganizationInvite = () => {
     ? 'Invite no longer available'
     : isSignedOut
       ? 'View invitation'
-      : effectiveIsErrorInvitation
-        ? 'Unable to load invitation'
-        : effectiveData?.expired_token
-          ? 'Invite expired'
-          : effectiveData?.token_does_not_exist
-            ? 'Invite invalid'
-            : showOrganizationHeader
-              ? `Join ${organizationName}`
-              : undefined
+      : isWrongAccount
+        ? 'Wrong account'
+        : effectiveIsErrorInvitation
+          ? 'Unable to load invitation'
+          : effectiveData?.expired_token
+            ? 'Invite expired'
+            : effectiveData?.token_does_not_exist
+              ? 'Invite invalid'
+              : showOrganizationHeader
+                ? `Join ${organizationName}`
+                : undefined
   const interstitialDescription = showOrganizationHeader
     ? isSignedOut
       ? signedOutDescription
