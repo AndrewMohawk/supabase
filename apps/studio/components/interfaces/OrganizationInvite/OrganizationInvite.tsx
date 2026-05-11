@@ -228,7 +228,6 @@ export const OrganizationInvite = () => {
     effectiveError?.code === 401 &&
     effectiveError.message.includes('Failed to retrieve organization')
 
-  const isInvitationLoading = effectiveIsLoadingProfile || effectiveIsLoadingInvitation
   const showOrganizationHeader =
     effectiveIsSuccessInvitation &&
     !!effectiveData &&
@@ -236,6 +235,8 @@ export const OrganizationInvite = () => {
     !effectiveData.expired_token
   const organizationName = effectiveData?.organization_name ?? 'an organization'
   const isSignedOut = !effectiveIsLoggedIn || (!effectiveProfile && !effectiveIsLoadingProfile)
+  const isInvitationLoading =
+    !isSignedOut && (effectiveIsLoadingProfile || effectiveIsLoadingInvitation)
   const signedOutDescription = `Sign in${
     effectiveIsSignUpEnabled ? ' or create an account' : ''
   } to view this invitation`
