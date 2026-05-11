@@ -11,6 +11,7 @@ interface OrganizationInviteError {
   data?: OrganizationInviteByToken
   error?: ResponseError | null
   isError: boolean
+  isInvalidInvite?: boolean
   profileEmail?: string
   onSignOut?: () => Promise<void> | void
 }
@@ -19,6 +20,7 @@ export const OrganizationInviteError = ({
   data,
   error,
   isError,
+  isInvalidInvite,
   profileEmail,
   onSignOut,
 }: OrganizationInviteError) => {
@@ -35,6 +37,15 @@ export const OrganizationInviteError = ({
 
     await signOut()
     router.reload()
+  }
+
+  if (isInvalidInvite) {
+    return (
+      <Admonition
+        type="warning"
+        description="Open the full invite link again, or ask the organization owner for a new invite."
+      />
+    )
   }
 
   if (isError) {

@@ -227,6 +227,9 @@ export const OrganizationInvite = () => {
   const inviteIsNoLongerValid =
     effectiveError?.code === 401 &&
     effectiveError.message.includes('Failed to retrieve organization')
+  const inviteIsInvalid =
+    (effectiveIsSuccessInvitation && !!effectiveData?.token_does_not_exist) ||
+    (effectiveIsErrorInvitation && effectiveError?.code === 404)
 
   const isWrongAccount =
     effectiveIsSuccessInvitation && !!effectiveData && !effectiveData.email_match
@@ -249,12 +252,12 @@ export const OrganizationInvite = () => {
       ? 'View invitation'
       : isWrongAccount
         ? 'Wrong account'
-        : effectiveIsErrorInvitation
-          ? 'Unable to load invitation'
-          : effectiveData?.expired_token
-            ? 'Invite expired'
-            : effectiveData?.token_does_not_exist
-              ? 'Invite invalid'
+        : inviteIsInvalid
+          ? 'Invite invalid'
+          : effectiveIsErrorInvitation
+            ? 'Unable to load invitation'
+            : effectiveData?.expired_token
+              ? 'Invite expired'
               : showOrganizationHeader
                 ? `Join ${organizationName}`
                 : undefined
@@ -399,6 +402,7 @@ export const OrganizationInvite = () => {
         data={effectiveData}
         error={effectiveError}
         isError={effectiveIsErrorInvitation}
+        isInvalidInvite={inviteIsInvalid}
         profileEmail={effectivePrimaryEmail}
         onSignOut={
           isMockMode
