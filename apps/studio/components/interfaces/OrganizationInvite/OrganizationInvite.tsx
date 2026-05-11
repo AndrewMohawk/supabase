@@ -241,19 +241,21 @@ export const OrganizationInvite = () => {
   } to view this invitation`
   const interstitialTitle = inviteIsNoLongerValid
     ? 'Invite no longer available'
-    : effectiveIsErrorInvitation
-      ? 'Unable to load invitation'
-      : effectiveData?.expired_token
-        ? 'Invite expired'
-        : effectiveData?.token_does_not_exist
-          ? 'Invite invalid'
-          : showOrganizationHeader
-            ? `Join ${organizationName}`
-            : isSignedOut
-              ? 'View invitation'
+    : isSignedOut
+      ? 'View invitation'
+      : effectiveIsErrorInvitation
+        ? 'Unable to load invitation'
+        : effectiveData?.expired_token
+          ? 'Invite expired'
+          : effectiveData?.token_does_not_exist
+            ? 'Invite invalid'
+            : showOrganizationHeader
+              ? `Join ${organizationName}`
               : undefined
   const interstitialDescription = showOrganizationHeader
-    ? 'You have been invited to join this Supabase organization'
+    ? isSignedOut
+      ? signedOutDescription
+      : 'You have been invited to join this Supabase organization'
     : isSignedOut
       ? signedOutDescription
       : undefined
