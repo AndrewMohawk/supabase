@@ -306,7 +306,7 @@ export const CliLoginScreen = ({
 
         <InterstitialAccountRow displayName={displayName} />
 
-        <p className="text-center text-xs text-foreground-muted text-balance">
+        <p className="text-center text-xs text-foreground-lighter text-balance">
           After authorizing, you can close this tab or manage tokens like this one in{' '}
           <InlineLink href="/account/tokens">Access Tokens</InlineLink>.
         </p>

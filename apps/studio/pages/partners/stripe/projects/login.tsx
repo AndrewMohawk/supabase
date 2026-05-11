@@ -203,7 +203,7 @@ const StripeProjectsLoginPage: NextPageWithLayout = () => {
                 type="success"
                 description="A new Supabase organization has been created and linked to your Stripe account."
               />
-              <p className="text-center text-xs text-foreground-muted text-balance">
+              <p className="text-center text-xs text-foreground-lighter text-balance">
                 You can now close this tab.
               </p>
             </div>
